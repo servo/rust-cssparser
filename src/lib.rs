@@ -78,7 +78,9 @@ pub use crate::rules_and_declarations::{AtRuleParser, QualifiedRuleParser};
 pub use crate::rules_and_declarations::{DeclarationParser, RuleBodyItemParser, RuleBodyParser};
 pub use crate::rules_and_declarations::{StyleSheetParser, parse_one_rule};
 pub use crate::rules_and_declarations::{parse_important, parse_one_declaration};
+#[cfg(any(feature = "serialize", test))]
 pub use crate::serializer::{CssStringWriter, ToCss, TokenSerializationType};
+#[cfg(any(feature = "serialize", test))]
 pub use crate::serializer::{serialize_identifier, serialize_name, serialize_string};
 pub use crate::tokenizer::{SourceLocation, SourcePosition, Token};
 pub use crate::unicode_range::UnicodeRange;
@@ -131,6 +133,7 @@ mod cow_rc_str;
 mod from_bytes;
 mod nth;
 mod parser;
+#[cfg(any(feature = "serialize", test))]
 mod serializer;
 mod unicode_range;
 

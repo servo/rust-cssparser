@@ -14,7 +14,10 @@
 /// The opaque alpha value of 1.0.
 pub const OPAQUE: f32 = 1.0;
 
-use crate::{BasicParseError, Parser, ToCss};
+#[cfg(any(feature = "serialize", test))]
+use crate::ToCss;
+use crate::{BasicParseError, Parser};
+#[cfg(any(feature = "serialize", test))]
 use std::fmt;
 
 /// Clamp a 0..1 number to a 0..255 range to u8.
@@ -46,6 +49,7 @@ pub fn clamp_floor_256_f32(val: f32) -> u8 {
 
 /// Serialize the alpha copmonent of a color according to the specification.
 /// <https://drafts.csswg.org/css-color-4/#serializing-alpha-values>
+#[cfg(any(feature = "serialize", test))]
 #[inline]
 pub fn serialize_color_alpha(
     dest: &mut impl fmt::Write,
@@ -118,6 +122,7 @@ impl PredefinedColorSpace {
     }
 }
 
+#[cfg(any(feature = "serialize", test))]
 impl ToCss for PredefinedColorSpace {
     fn to_css<W>(&self, dest: &mut W) -> fmt::Result
     where
