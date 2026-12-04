@@ -4,8 +4,10 @@
 
 //! https://drafts.csswg.org/css-syntax/#urange
 
+#[cfg(any(feature = "serialize", test))]
+use crate::ToCss;
 use crate::tokenizer::Token;
-use crate::{BasicParseError, Parser, ToCss};
+use crate::{BasicParseError, Parser};
 use std::char;
 use std::fmt;
 
@@ -157,21 +159,28 @@ fn consume_question_marks(text: &mut &[u8]) -> usize {
     question_marks
 }
 
-impl fmt::Debug for UnicodeRange {
-    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
-        self.to_css(formatter)
-    }
-}
-
-impl ToCss for UnicodeRange {
-    fn to_css<W>(&self, dest: &mut W) -> fmt::Result
-    where
-        W: fmt::Write,
-    {
+impl UnicodeRange {
+    fn write<W: fmt::Write>(&self, dest: &mut W) -> fmt::Result {
         write!(dest, "U+{:X}", self.start)?;
         if self.end != self.start {
             write!(dest, "-{:X}", self.end)?;
         }
         Ok(())
+    }
+}
+
+impl fmt::Debug for UnicodeRange {
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+        self.write(formatter)
+    }
+}
+
+#[cfg(any(feature = "serialize", test))]
+impl ToCss for UnicodeRange {
+    fn to_css<W>(&self, dest: &mut W) -> fmt::Result
+    where
+        W: fmt::Write,
+    {
+        self.write(dest)
     }
 }

@@ -15,17 +15,19 @@ rust-version = "1.85"
 exclude = ["src/css-parsing-tests/**", "src/big-data-url.css"]
 
 [dependencies]
-dtoa-short = "0.3"
-itoa = "1.0"
 smallvec = "1.0"
 
 # Optional dependencies
 cssparser-macros = { path = "./macros", version = "0.7.0", optional = true }
+dtoa-short = { version = "0.3", optional = true }
+itoa = { version = "1.0", optional = true }
 malloc_size_of = { version = "0.1", default-features = false, optional = true }
 phf = { version = "0.14.0", features = ["macros"], optional = true }
 serde = { version = "1.0", features = ["derive"], optional = true }
 
 [dev-dependencies]
+dtoa-short = "0.3"
+itoa = "1.0"
 serde_json = "1.0.25"
 difference = "2.0"
 encoding_rs = "0.8"
@@ -35,10 +37,11 @@ inherits = "release"
 debug = true
 
 [features]
-default = ["fast_match_byte", "fast_match_color"]
+default = ["fast_match_byte", "fast_match_color", "serialize"]
 bench = []
 fast_match_byte = ["dep:cssparser-macros"]
 fast_match_color = ["dep:phf"]
+serialize = ["dep:dtoa-short", "dep:itoa"]
 # Useful for skipping tests when execution is slow, e.g., under miri
 skip_long_tests = []
 
